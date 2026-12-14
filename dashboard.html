@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard Kader — Kader Data</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Beranda Kader Data">KADER<span>DATA</span></a>
+    <button id="logout" class="button-outline">Keluar</button>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Dashboard Kader</h2>
+        <p class="muted">Selamat datang, <strong id="welcome-name">Kader</strong> · <span id="user-email"></span></p>
+      </div>
+    </div>
+    <div id="page-message" class="message" hidden></div>
+
+    <div class="profile-layout">
+      <section class="panel">
+        <h2>Lengkapi profil kader</h2>
+        <p class="muted">Simpan data yang diperlukan oleh organisasi.</p>
+        <div id="profile-message" class="message" hidden></div>
+        <form id="profile-form" style="margin-top:24px">
+          <div class="form-grid">
+            <div class="field">
+              <label for="full_name">Nama lengkap</label>
+              <input id="full_name" name="full_name" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="member_number">Nomor anggota organisasi</label>
+              <input id="member_number" name="member_number" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="phone">Nomor telepon</label>
+              <input id="phone" name="phone" type="tel">
+            </div>
+            <div class="field">
+              <label for="birth_date">Tanggal lahir</label>
+              <input id="birth_date" name="birth_date" type="date">
+            </div>
+            <div class="field">
+              <label for="gender">Jenis kelamin</label>
+              <select id="gender" name="gender">
+                <option value="">Pilih</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+                <option value="Tidak ingin menyebutkan">Tidak ingin menyebutkan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="education">Pendidikan terakhir</label>
+              <input id="education" name="education">
+            </div>
+            <div class="field field-full">
+              <label for="address">Alamat lengkap</label>
+              <textarea id="address" name="address"></textarea>
+            </div>
+            <div class="field">
+              <label for="occupation">Pekerjaan</label>
+              <input id="occupation" name="occupation">
+            </div>
+            <div class="field">
+              <label for="org_unit_id">Unit/tingkatan organisasi</label>
+              <select id="org_unit_id" name="org_unit_id"><option value="">Belum ditentukan</option></select>
+            </div>
+            <div class="field field-full">
+              <label for="organization_history">Riwayat organisasi</label>
+              <textarea id="organization_history" name="organization_history" placeholder="Nama organisasi, jabatan, dan periode (opsional)"></textarea>
+            </div>
+            <div class="field field-full">
+              <label for="training_history">Riwayat pelatihan dan kaderisasi</label>
+              <textarea id="training_history" name="training_history" placeholder="Nama kegiatan dan tahun (opsional)"></textarea>
+            </div>
+            <div class="field field-full">
+              <label for="photo">Unggah foto profil (JPG/PNG/WebP, maks. 3 MB)</label>
+              <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            </div>
+          </div>
+          <div class="form-actions"><button type="submit">Simpan profil</button></div>
+        </form>
+      </section>
+
+      <aside class="panel profile-aside">
+        <img id="profile-photo" class="photo-preview" alt="Foto profil" src="https://placehold.co/112x112?text=Foto">
+        <h3>Informasi profil</h3>
+        <p class="muted">Lengkapi data dengan benar. Informasi profil hanya dapat diakses sesuai hak akses yang ditetapkan.</p>
+        <a class="button button-outline" href="./admin/dashboard.html">Halaman admin</a>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="./assets/js/dashboard.js"></script>
+</body>
+</html>

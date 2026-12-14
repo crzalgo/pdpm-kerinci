@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — Kader Data</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Beranda Kader Data">KADER<span>DATA</span></a>
+    <nav><a href="./register.html">Daftar akun</a></nav>
+  </header>
+  <main class="auth-page">
+    <div class="narrow">
+      <section class="panel auth-panel">
+        <p class="eyebrow" style="color:#4771b7">Akses anggota</p>
+        <h2>Masuk ke akun</h2>
+        <p class="muted">Gunakan akun yang telah terdaftar dan disetujui admin.</p>
+        <div id="form-message" class="message" hidden></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" required autocomplete="email" placeholder="nama@organisasi.id">
+          </div>
+          <div class="field">
+            <label for="login-password">Kata sandi</label>
+            <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi">
+          </div>
+          <div class="form-actions"><button type="submit">Masuk</button></div>
+        </form>
+      </section>
+      <p class="auth-footer">Belum memiliki akun? <a href="./register.html">Daftar sekarang</a></p>
+    </div>
+  </main>
+  <script type="module" src="./assets/js/auth.js"></script>
+</body>
+</html>

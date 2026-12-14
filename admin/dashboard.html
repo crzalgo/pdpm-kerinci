@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard Admin — Kader Data</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Beranda Kader Data">KADER<span>DATA</span></a>
+    <button id="logout" class="button-outline">Keluar</button>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Dashboard Admin Utama</h2>
+        <p class="muted">Kelola permohonan pendaftaran kader.</p>
+      </div>
+    </div>
+    <div id="page-message" class="message" hidden></div>
+    <section id="admin-content" class="panel">
+      <h3>Pendaftaran menunggu persetujuan</h3>
+      <div id="registration-list">Memuat data...</div>
+    </section>
+  </main>
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>
