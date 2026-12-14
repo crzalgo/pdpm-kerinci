@@ -680,8 +680,34 @@ button:disabled { opacity: 0.58; cursor: wait; transform: none; }
 
 .settings-grid {
   display: grid;
-  grid-template-columns: minmax(280px, .75fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(220px, .42fr) minmax(0, 1.58fr);
   gap: 20px;
+}
+
+.unit-form-card {
+  align-self: start;
+}
+
+.unit-form-card .admin-panel-header {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.unit-form-toggle {
+  min-height: 38px;
+  padding: 7px 11px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.unit-form-body {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.unit-form-body[hidden] {
+  display: none;
 }
 
 .admin-panel {

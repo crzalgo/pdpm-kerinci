@@ -38,28 +38,31 @@
     <div id="page-message" class="message" hidden></div>
     <div id="settings-content">
       <section class="settings-grid">
-        <article class="panel admin-panel">
+        <article class="panel admin-panel unit-form-card">
           <div class="admin-panel-header">
             <div>
               <h3>Tambah unit organisasi</h3>
               <p class="muted">Tambahkan tingkat atau unit baru.</p>
             </div>
+            <button id="unit-form-toggle" class="button-outline unit-form-toggle" type="button" aria-expanded="false" aria-controls="unit-form-body">Buka form</button>
           </div>
-          <form id="unit-form" class="unit-form">
-            <input id="unit-id" name="id" type="hidden">
-            <div class="field">
-              <label for="unit-name">Nama unit</label>
-              <input id="unit-name" name="name" required maxlength="120" placeholder="Contoh: DPD Kabupaten">
-            </div>
-            <div class="field">
-              <label for="unit-level">Tingkatan</label>
-              <input id="unit-level" name="level_name" required maxlength="120" placeholder="Contoh: Tingkat Kabupaten">
-            </div>
-            <div class="form-actions unit-form-actions">
-              <button type="submit" id="unit-submit">Tambah unit</button>
-              <button type="button" id="unit-cancel" class="button-outline" hidden>Batal edit</button>
-            </div>
-          </form>
+          <div id="unit-form-body" class="unit-form-body" hidden>
+            <form id="unit-form" class="unit-form">
+              <input id="unit-id" name="id" type="hidden">
+              <div class="field">
+                <label for="unit-name">Nama unit</label>
+                <input id="unit-name" name="name" required maxlength="120" placeholder="Contoh: DPD Kabupaten">
+              </div>
+              <div class="field">
+                <label for="unit-level">Tingkatan</label>
+                <input id="unit-level" name="level_name" required maxlength="120" placeholder="Contoh: Tingkat Kabupaten">
+              </div>
+              <div class="form-actions unit-form-actions">
+                <button type="submit" id="unit-submit">Tambah unit</button>
+                <button type="button" id="unit-cancel" class="button-outline" hidden>Batal edit</button>
+              </div>
+            </form>
+          </div>
         </article>
 
         <article class="panel admin-panel">

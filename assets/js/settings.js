@@ -30,6 +30,7 @@ if (!user) {
     document.querySelector("#logout").addEventListener("click", signOut);
     document.querySelector("#unit-form").addEventListener("submit", addUnit);
     document.querySelector("#unit-cancel").addEventListener("click", resetUnitForm);
+    document.querySelector("#unit-form-toggle").addEventListener("click", toggleUnitForm);
     await loadUnits();
   }
 }
@@ -115,6 +116,7 @@ async function addUnit(event) {
   if (error) return showMessage("#page-message", error.message, "error");
 
   resetUnitForm();
+  closeUnitForm();
   showMessage(
     "#page-message",
     unitId ? "Unit organisasi berhasil diperbarui." : "Unit organisasi berhasil ditambahkan.",
@@ -125,6 +127,7 @@ async function addUnit(event) {
 
 function startEditUnit(unit) {
   const form = document.querySelector("#unit-form");
+  openUnitForm();
   form.elements.id.value = unit.id;
   form.elements.name.value = unit.name;
   form.elements.level_name.value = unit.level_name;
@@ -140,6 +143,29 @@ function resetUnitForm() {
   form.elements.id.value = "";
   document.querySelector("#unit-submit").textContent = "Tambah unit";
   document.querySelector("#unit-cancel").hidden = true;
+}
+
+function toggleUnitForm() {
+  const body = document.querySelector("#unit-form-body");
+  if (body.hidden) openUnitForm();
+  else closeUnitForm();
+}
+
+function openUnitForm() {
+  const body = document.querySelector("#unit-form-body");
+  const toggle = document.querySelector("#unit-form-toggle");
+  body.hidden = false;
+  toggle.textContent = "Tutup form";
+  toggle.setAttribute("aria-expanded", "true");
+}
+
+function closeUnitForm() {
+  const body = document.querySelector("#unit-form-body");
+  const toggle = document.querySelector("#unit-form-toggle");
+  body.hidden = true;
+  toggle.textContent = "Buka form";
+  toggle.setAttribute("aria-expanded", "false");
+  resetUnitForm();
 }
 
 async function deleteUnit(unit) {
