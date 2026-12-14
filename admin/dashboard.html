@@ -8,18 +8,27 @@
   <link rel="apple-touch-icon" href="../assets/icon/icon_pdpm.jpg">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body class="admin-layout">
   <header class="topbar">
+    <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Buka menu" aria-controls="admin-sidebar" aria-expanded="false">☰</button>
     <a class="brand" href="../index.html" aria-label="Beranda PDPM Kerinci"><img class="brand-logo" src="../assets/icon/icon_pdpm.jpg" alt=""><span>PDPM Kerinci</span></a>
     <nav class="topbar-actions" aria-label="Navigasi admin">
-      <a href="../dashboard.html#profile-edit-section" class="topbar-link">Edit Profil</a>
-      <a href="./dashboard.html" class="topbar-link" aria-current="page">Dashboard Admin</a>
-      <a href="./settings.html" class="topbar-link">Pengaturan</a>
+      <span class="topbar-admin-name">Administrator</span>
       <button id="logout" class="button-outline">Keluar</button>
     </nav>
   </header>
 
-  <main class="container">
+  <aside id="admin-sidebar" class="admin-sidebar" aria-label="Menu admin">
+    <nav class="sidebar-nav">
+      <p class="sidebar-label">Menu utama</p>
+      <a href="./dashboard.html" class="sidebar-link active"><span aria-hidden="true">⌂</span><span>Dashboard</span></a>
+      <a href="../dashboard.html#profile-edit-section" class="sidebar-link"><span aria-hidden="true">◉</span><span>Edit Profil</span></a>
+      <a href="./settings.html" class="sidebar-link"><span aria-hidden="true">⚙</span><span>Pengaturan</span></a>
+    </nav>
+  </aside>
+  <button id="sidebar-overlay" class="sidebar-overlay" type="button" aria-label="Tutup menu"></button>
+
+  <main class="container admin-main">
     <div class="page-header">
       <div>
         <h2>Dashboard Admin Utama</h2>

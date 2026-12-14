@@ -8,14 +8,21 @@
   <link rel="apple-touch-icon" href="./assets/icon/icon_pdpm.jpg">
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
-<body>
+<body class="login-page">
   <header class="topbar">
     <a class="brand" href="./index.html" aria-label="Beranda PDPM Kerinci"><img class="brand-logo" src="./assets/icon/icon_pdpm.jpg" alt=""><span>PDPM Kerinci</span></a>
-    <nav><a href="./register.html">Daftar akun</a></nav>
+    <nav><a class="login-register-link" href="./register.html">Belum punya akun? <strong>Daftar</strong></a></nav>
   </header>
   <main class="auth-page">
-    <div class="narrow">
-      <section class="panel auth-panel">
+    <div class="login-shell">
+      <section class="login-visual" aria-label="Tentang PDPM Kerinci">
+        <div class="login-visual-content">
+          <p class="eyebrow">Portal PDPM Kerinci</p>
+          <h1>Satu akun untuk data kader yang terintegrasi.</h1>
+          <p>Pendaftaran, profil, unit organisasi, dan persetujuan kader dalam satu sistem.</p>
+        </div>
+      </section>
+      <section class="panel auth-panel login-form-panel">
         <p class="eyebrow" style="color:#4771b7">Akses anggota</p>
         <h2>Masuk ke akun</h2>
         <p class="muted">Gunakan akun yang telah terdaftar dan disetujui admin.</p>
@@ -35,7 +42,6 @@
           <div class="form-actions"><button type="submit">Masuk</button></div>
         </form>
       </section>
-      <p class="auth-footer">Belum memiliki akun? <a href="./register.html">Daftar sekarang</a></p>
     </div>
   </main>
   <script type="module" src="./assets/js/auth.js"></script>

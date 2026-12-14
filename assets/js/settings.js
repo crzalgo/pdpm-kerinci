@@ -1,6 +1,18 @@
 import { supabase } from "./supabase.js";
 import { showMessage, signOut } from "./common.js";
 
+const sidebarToggle = document.querySelector("#sidebar-toggle");
+const sidebarOverlay = document.querySelector("#sidebar-overlay");
+sidebarToggle?.addEventListener("click", () => {
+  const open = document.body.classList.toggle("sidebar-open");
+  sidebarToggle.setAttribute("aria-expanded", String(open));
+  sidebarToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+});
+sidebarOverlay?.addEventListener("click", () => {
+  document.body.classList.remove("sidebar-open");
+  sidebarToggle?.setAttribute("aria-expanded", "false");
+});
+
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) {
   location.href = "../login.html";
