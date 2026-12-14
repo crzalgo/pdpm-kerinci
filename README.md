@@ -1,4 +1,4 @@
-# Sistem Pendataan Kader Organisasi — Starter
+# PDPM Kerinci — Sistem Pendataan Kader
 
 Starter project berbasis HTML, CSS, JavaScript, Supabase, GitHub, dan Cloudflare Pages.
 

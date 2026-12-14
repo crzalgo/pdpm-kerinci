@@ -2,7 +2,7 @@ import { supabase } from "./supabase.js";
 import { showMessage, signOut } from "./common.js";
 
 const { data: { user } } = await supabase.auth.getUser();
-if (!user) location.href = "./login.html";
+if (!user) location.href = "../login.html";
 else {
   const { data: role } = await supabase.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
   if (role?.role !== "admin") {
