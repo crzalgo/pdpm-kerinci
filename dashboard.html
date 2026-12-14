@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard Kader</title><link rel="stylesheet" href="./assets/css/style.css"></head><body><header class="topbar"><a class="brand" href="./index.html">KADER<span>DATA</span></a><button id="logout" class="button-outline">Keluar</button></header>
+<main class="container"><h2>Dashboard Kader</h2><p class="muted">Selamat datang, <strong id="welcome-name">Kader</strong> · <span id="user-email"></span></p><div id="page-message" class="message" hidden></div>
+<div class="profile-layout"><section class="panel"><h2>Lengkapi profil kader</h2><p class="muted">Simpan data yang diperlukan oleh organisasi.</p><div id="profile-message" class="message" hidden></div><form id="profile-form">
+<label>Nama lengkap</label><input name="full_name" required maxlength="120">
+<label>Nomor anggota organisasi</label><input name="member_number" maxlength="60">
+<label>Nomor telepon</label><input name="phone" type="tel">
+<label>Tanggal lahir</label><input name="birth_date" type="date">
+<label>Jenis kelamin</label><select name="gender"><option value="">Pilih</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option><option value="Tidak ingin menyebutkan">Tidak ingin menyebutkan</option></select>
+<label>Alamat lengkap</label><textarea name="address"></textarea>
+<label>Pendidikan terakhir</label><input name="education">
+<label>Pekerjaan</label><input name="occupation">
+<label>Unit/tingkatan organisasi</label><select name="org_unit_id"><option value="">Belum ditentukan</option></select>
+<label>Riwayat organisasi</label><textarea name="organization_history" placeholder="Nama organisasi, jabatan, dan periode (opsional)"></textarea>
+<label>Riwayat pelatihan dan kaderisasi</label><textarea name="training_history" placeholder="Nama kegiatan dan tahun (opsional)"></textarea>
+<label>Unggah foto profil (JPG/PNG/WebP, maks. 3 MB)</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="form-actions"><button type="submit">Simpan profil</button></div></form></section>
+<aside class="panel"><img id="profile-photo" class="photo-preview" alt="Foto profil" src="https://placehold.co/112x112?text=Foto"><h3>Informasi profil</h3><p class="muted">Lengkapi data dengan benar. Informasi profil hanya dapat diakses sesuai hak akses yang ditetapkan.</p><a href="./admin/dashboard.html">Halaman admin</a></aside></div></main>
+<script type="module" src="./assets/js/dashboard.js"></script></body></html>
