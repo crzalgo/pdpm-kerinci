@@ -232,6 +232,67 @@ textarea:focus-visible {
   border-radius: 50%;
 }
 
+.about-hero {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(92, 154, 255, 0.32), transparent 16rem),
+    linear-gradient(120deg, #132b56 0%, #1d4e9f 72%, #2461c5 100%);
+}
+
+.about-hero-inner {
+  width: min(1120px, calc(100% - 48px));
+  margin: auto;
+}
+
+.about-hero h1 {
+  max-width: 760px;
+  margin: 0 0 18px;
+  color: #fff;
+  font: 800 clamp(34px, 5vw, 58px)/1.06 "Manrope", sans-serif;
+  letter-spacing: -.045em;
+}
+
+.about-hero .hero-copy { max-width: 620px; }
+
+.about-content {
+  margin-top: 34px;
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  align-items: center;
+  gap: 32px;
+}
+
+.about-intro img {
+  width: 180px;
+  height: 180px;
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: 0 18px 38px rgba(27, 41, 66, .12);
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.about-developer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 20px;
+  background:
+    linear-gradient(135deg, rgba(237, 244, 255, .96), rgba(255, 255, 255, 1));
+}
+
 .hero-inner {
   width: min(1120px, calc(100% - 48px));
   margin: auto;
@@ -942,6 +1003,9 @@ footer {
 @media (max-width: 1024px) {
   .hero { min-height: 430px; }
   .card-grid { grid-template-columns: 1fr; }
+  .about-values { grid-template-columns: 1fr; }
+  .about-intro { grid-template-columns: minmax(0, 1fr) 140px; }
+  .about-intro img { width: 140px; height: 140px; }
   .profile-layout { grid-template-columns: 1fr; }
   .profile-aside { position: static; order: -1; }
   .request-card { grid-template-columns: 1fr; }
@@ -999,6 +1063,22 @@ footer {
   .topbar-actions { gap: 8px; }
   .topbar-actions .topbar-link { display: none; }
   .brand-logo { width: 30px; height: 30px; border-radius: 9px; }
+  .topbar nav .nav-secondary { display: none; }
+  .about-hero { min-height: 300px; }
+  .about-hero-inner { width: calc(100% - 32px); }
+  .about-hero h1 { font-size: 34px; }
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+  .about-intro img {
+    width: 120px;
+    height: 120px;
+  }
+  .about-developer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .about-developer .button { width: 100%; }
   .topbar > .brand { margin-right: auto; }
   .login-page .topbar nav { display: none; }
   .login-page .auth-page { padding: 16px; min-height: calc(100vh - 64px); }
