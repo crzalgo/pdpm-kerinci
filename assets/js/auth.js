@@ -1,8 +1,32 @@
 import { supabase } from "./supabase.js";
 import { showMessage } from "./common.js";
 
+document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.passwordToggle);
+    if (!input) return;
+
+    const showPassword = input.type === "password";
+    input.type = showPassword ? "text" : "password";
+    button.textContent = showPassword ? "Sembunyikan" : "Tampilkan";
+    button.setAttribute("aria-label", `${showPassword ? "Sembunyikan" : "Tampilkan"} kata sandi`);
+    button.setAttribute("aria-pressed", String(showPassword));
+  });
+});
+
 const registerForm = document.querySelector("#register-form");
 if (registerForm) {
+  const password = registerForm.elements.password;
+  const confirmPassword = registerForm.elements.confirm_password;
+
+  const validatePasswordMatch = () => {
+    const mismatch = confirmPassword.value && password.value !== confirmPassword.value;
+    confirmPassword.setCustomValidity(mismatch ? "Kata sandi tidak sama." : "");
+  };
+
+  password.addEventListener("input", validatePasswordMatch);
+  confirmPassword.addEventListener("input", validatePasswordMatch);
+
   registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = registerForm.querySelector("button[type=submit]");

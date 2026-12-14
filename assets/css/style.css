@@ -262,6 +262,37 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 4px rgba(31, 94, 215, 0.09);
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 92px;
+}
+
+.password-toggle {
+  min-height: 32px;
+  height: 32px;
+  padding: 5px 9px;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.password-toggle:hover {
+  background: #ddeaff;
+  color: var(--primary-dark);
+  box-shadow: none;
+  transform: none;
+}
+
 textarea {
   min-height: 100px;
   resize: vertical;

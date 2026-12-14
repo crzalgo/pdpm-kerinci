@@ -29,7 +29,17 @@
           </div>
           <div class="field">
             <label for="register-password">Kata sandi</label>
-            <input id="register-password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter">
+            <div class="password-field">
+              <input id="register-password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter">
+              <button class="password-toggle" type="button" data-password-toggle="register-password" aria-label="Tampilkan kata sandi" aria-pressed="false">Tampilkan</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="register-password-confirm">Konfirmasi kata sandi</label>
+            <div class="password-field">
+              <input id="register-password-confirm" name="confirm_password" type="password" required minlength="8" autocomplete="new-password" placeholder="Ulangi kata sandi">
+              <button class="password-toggle" type="button" data-password-toggle="register-password-confirm" aria-label="Tampilkan konfirmasi kata sandi" aria-pressed="false">Tampilkan</button>
+            </div>
           </div>
           <div class="form-actions"><button type="submit">Daftar sekarang</button></div>
         </form>
