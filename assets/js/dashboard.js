@@ -41,8 +41,10 @@ if (context) {
         return showMessage("#profile-message", "Foto harus JPG, PNG, atau WebP dengan ukuran maksimal 3 MB.", "error");
       }
       const ext = photo.type.split("/")[1].replace("jpeg","jpg");
-      const path = `${context.user.id}/profile.${ext}`;
-      const { error: uploadError } = await supabase.storage.from("profile-photos").upload(path, photo, { upsert: true, contentType: photo.type });
+      const path = `${context.user.id}/profile-${Date.now()}.${ext}`;
+      const { error: uploadError } = await supabase.storage
+        .from("profile-photos")
+        .upload(path, photo, { upsert: false, contentType: photo.type, cacheControl: "3600" });
       if (uploadError) {
         button.disabled = false;
         return showMessage("#profile-message", uploadError.message, "error");
