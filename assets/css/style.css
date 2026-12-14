@@ -92,6 +92,29 @@ textarea:focus-visible {
 .topbar nav a:not(.button) { color: var(--muted); }
 .topbar nav a:not(.button):hover { color: var(--primary); }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-actions .topbar-link {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.topbar-actions .topbar-link:hover,
+.topbar-actions .topbar-link[aria-current="page"] {
+  color: var(--primary);
+}
+
+.topbar-actions button {
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
 .container {
   width: min(1120px, calc(100% - 48px));
   margin: 38px auto 56px;
@@ -694,6 +717,8 @@ footer {
   .topbar nav { gap: 12px; }
   .topbar nav .nav-secondary { display: none; }
   .topbar nav .button { min-height: 40px; padding: 8px 12px; }
+  .topbar-actions { gap: 8px; }
+  .topbar-actions .topbar-link { display: none; }
   .brand-logo { width: 30px; height: 30px; border-radius: 9px; }
 
   .container,

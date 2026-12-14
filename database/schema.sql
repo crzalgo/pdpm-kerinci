@@ -136,7 +136,7 @@ alter table public.org_units enable row level security;
 grant usage on schema public to authenticated;
 grant select on public.profiles to authenticated;
 grant select on public.user_roles to authenticated;
-grant select on public.org_units to authenticated;
+grant select, insert, update, delete on public.org_units to authenticated;
 
 -- Pengguna hanya dapat membaca profilnya sendiri; admin dapat membaca semua.
 drop policy if exists "profile read own or admin" on public.profiles;

@@ -11,7 +11,11 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./index.html" aria-label="Beranda PDPM Kerinci"><img class="brand-logo" src="./assets/icon/icon_pdpm.jpg" alt=""><span>PDPM Kerinci</span></a>
-    <button id="logout" class="button-outline">Keluar</button>
+    <nav class="topbar-actions" aria-label="Navigasi profil">
+      <a href="#profile-edit-section" class="topbar-link">Edit Profil</a>
+      <a href="./admin/dashboard.html" class="topbar-link topbar-admin-link">Admin</a>
+      <button id="logout" class="button-outline">Keluar</button>
+    </nav>
   </header>
 
   <main class="container">
@@ -24,7 +28,7 @@
     <div id="page-message" class="message" hidden></div>
 
     <div class="profile-layout">
-      <section class="panel">
+      <section class="panel" id="profile-edit-section">
         <h2>Lengkapi profil kader</h2>
         <p class="muted">Simpan data yang diperlukan oleh organisasi.</p>
         <div id="profile-message" class="message" hidden></div>
