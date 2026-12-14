@@ -7,6 +7,14 @@ if (context) {
   document.querySelector("#user-email").textContent = context.user.email;
   document.querySelector("#logout").addEventListener("click", signOut);
 
+  const { data: role } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", context.user.id)
+    .maybeSingle();
+  const adminLink = document.querySelector(".topbar-admin-link");
+  if (adminLink) adminLink.hidden = role?.role !== "admin";
+
   const { data: profile } = await supabase.from("profiles").select("*").eq("id", context.user.id).single();
   const form = document.querySelector("#profile-form");
   const fields = ["full_name","member_number","phone","birth_date","gender","address","education","occupation","org_unit_id","organization_history","training_history"];

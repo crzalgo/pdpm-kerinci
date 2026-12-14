@@ -85,6 +85,15 @@ if (loginForm) {
       location.href = "./pending.html";
       return;
     }
-    location.href = "./dashboard.html";
+
+    const { data: role } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+
+    location.href = role?.role === "admin"
+      ? "./admin/dashboard.html"
+      : "./dashboard.html";
   });
 }

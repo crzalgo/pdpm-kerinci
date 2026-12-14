@@ -19,7 +19,6 @@ if (!user) {
     showMessage("#page-message", "Akses khusus admin utama.", "error");
   } else {
     document.querySelector("#logout").addEventListener("click", signOut);
-    document.querySelector("#unit-form").addEventListener("submit", addUnit);
     document.querySelector("#cadre-search").addEventListener("input", renderCadres);
     await loadDashboard();
   }
@@ -113,8 +112,6 @@ async function loadUnits() {
   }
 
   orgUnits = data || [];
-  document.querySelector("#stat-units").textContent = String(orgUnits.filter((unit) => unit.is_active).length);
-  renderUnits();
   renderCadres();
 }
 
@@ -144,67 +141,6 @@ function renderCadres() {
       <td>${formatDate(item.created_at)}</td>`;
     body.append(row);
   }
-}
-
-function renderUnits() {
-  const list = document.querySelector("#unit-list");
-  list.replaceChildren();
-
-  if (!orgUnits.length) {
-    list.textContent = "Belum ada unit organisasi.";
-    return;
-  }
-
-  for (const unit of orgUnits) {
-    const item = document.createElement("div");
-    item.className = "unit-item";
-
-    const text = document.createElement("div");
-    const title = document.createElement("strong");
-    title.textContent = unit.name;
-    const level = document.createElement("span");
-    level.textContent = unit.level_name;
-    text.append(title, level);
-
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = unit.is_active ? "unit-toggle active" : "unit-toggle";
-    toggle.textContent = unit.is_active ? "Aktif" : "Nonaktif";
-    toggle.addEventListener("click", () => toggleUnit(unit));
-    item.append(text, toggle);
-    list.append(item);
-  }
-}
-
-async function addUnit(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = form.querySelector("button[type=submit]");
-  button.disabled = true;
-
-  const payload = {
-    name: form.elements.name.value.trim(),
-    level_name: form.elements.level_name.value.trim()
-  };
-
-  const { error } = await supabase.from("org_units").insert(payload);
-  button.disabled = false;
-  if (error) return showMessage("#page-message", error.message, "error");
-
-  form.reset();
-  showMessage("#page-message", "Unit organisasi berhasil ditambahkan.", "success");
-  await loadUnits();
-}
-
-async function toggleUnit(unit) {
-  const { error } = await supabase
-    .from("org_units")
-    .update({ is_active: !unit.is_active })
-    .eq("id", unit.id);
-
-  if (error) return showMessage("#page-message", error.message, "error");
-  showMessage("#page-message", "Status unit organisasi berhasil diperbarui.", "success");
-  await loadUnits();
 }
 
 async function review(userId, decision, button) {

@@ -14,6 +14,7 @@
     <nav class="topbar-actions" aria-label="Navigasi admin">
       <a href="../dashboard.html#profile-edit-section" class="topbar-link">Edit Profil</a>
       <a href="./dashboard.html" class="topbar-link" aria-current="page">Dashboard Admin</a>
+      <a href="./settings.html" class="topbar-link">Pengaturan</a>
       <button id="logout" class="button-outline">Keluar</button>
     </nav>
   </header>
@@ -31,7 +32,6 @@
         <article class="stat-card"><span>Total kader</span><strong id="stat-total">0</strong></article>
         <article class="stat-card"><span>Disetujui</span><strong id="stat-approved">0</strong></article>
         <article class="stat-card"><span>Menunggu</span><strong id="stat-pending">0</strong></article>
-        <article class="stat-card"><span>Unit organisasi</span><strong id="stat-units">0</strong></article>
       </section>
 
       <section class="admin-grid">
@@ -46,26 +46,6 @@
           <div id="registration-list" class="registration-list">Memuat data...</div>
         </article>
 
-        <aside class="panel admin-panel">
-          <div class="admin-panel-header">
-            <div>
-              <h3>Unit organisasi</h3>
-              <p class="muted">Tambah tingkatan atau unit baru.</p>
-            </div>
-          </div>
-          <form id="unit-form" class="unit-form">
-            <div class="field">
-              <label for="unit-name">Nama unit</label>
-              <input id="unit-name" name="name" required maxlength="120" placeholder="Contoh: DPD Kabupaten">
-            </div>
-            <div class="field">
-              <label for="unit-level">Tingkatan</label>
-              <input id="unit-level" name="level_name" required maxlength="120" placeholder="Contoh: Tingkat Kabupaten">
-            </div>
-            <button type="submit">Tambah unit</button>
-          </form>
-          <div id="unit-list" class="unit-list">Memuat unit...</div>
-        </aside>
       </section>
 
       <section class="panel admin-panel cadres-panel">

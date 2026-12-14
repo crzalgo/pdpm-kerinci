@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pengaturan — PDPM Kerinci</title>
+  <link rel="icon" type="image/jpeg" href="../assets/icon/pavicon_pdpm.jpg">
+  <link rel="apple-touch-icon" href="../assets/icon/icon_pdpm.jpg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Beranda PDPM Kerinci"><img class="brand-logo" src="../assets/icon/icon_pdpm.jpg" alt=""><span>PDPM Kerinci</span></a>
+    <nav class="topbar-actions" aria-label="Navigasi admin">
+      <a href="../dashboard.html#profile-edit-section" class="topbar-link">Edit Profil</a>
+      <a href="./dashboard.html" class="topbar-link">Dashboard Admin</a>
+      <a href="./settings.html" class="topbar-link" aria-current="page">Pengaturan</a>
+      <button id="logout" class="button-outline">Keluar</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Pengaturan Organisasi</h2>
+        <p class="muted">Kelola struktur dan tingkatan unit PDPM Kerinci.</p>
+      </div>
+    </div>
+    <div id="page-message" class="message" hidden></div>
+    <div id="settings-content">
+      <section class="settings-grid">
+        <article class="panel admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h3>Tambah unit organisasi</h3>
+              <p class="muted">Tambahkan tingkat atau unit baru.</p>
+            </div>
+          </div>
+          <form id="unit-form" class="unit-form">
+            <div class="field">
+              <label for="unit-name">Nama unit</label>
+              <input id="unit-name" name="name" required maxlength="120" placeholder="Contoh: DPD Kabupaten">
+            </div>
+            <div class="field">
+              <label for="unit-level">Tingkatan</label>
+              <input id="unit-level" name="level_name" required maxlength="120" placeholder="Contoh: Tingkat Kabupaten">
+            </div>
+            <button type="submit">Tambah unit</button>
+          </form>
+        </article>
+
+        <article class="panel admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h3>Daftar unit organisasi</h3>
+              <p class="muted">Aktifkan atau nonaktifkan unit.</p>
+            </div>
+            <span id="unit-count" class="count-badge">0</span>
+          </div>
+          <div id="unit-list" class="unit-list">Memuat unit...</div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="../assets/js/settings.js"></script>
+</body>
+</html>
