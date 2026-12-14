@@ -35,5 +35,7 @@ export async function requireApprovedUser() {
 
 export async function signOut() {
   await supabase.auth.signOut();
-  location.href = "./login.html";
+  location.href = location.pathname.includes("/admin/")
+    ? "../index.html"
+    : "./index.html";
 }

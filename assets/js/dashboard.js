@@ -19,7 +19,23 @@ if (context) {
   const form = document.querySelector("#profile-form");
   const fields = ["full_name","member_number","phone","birth_date","gender","address","education","occupation","org_unit_id","organization_history","training_history"];
   for (const field of fields) {
-    if (form.elements[field]) form.elements[field].value = profile?.[field] ?? "";
+    if (form.elements[field] && field !== "education") form.elements[field].value = profile?.[field] ?? "";
+  }
+
+  const educationSelect = form.elements.education;
+  if (profile?.education) {
+    const existingEducation = Array.from(educationSelect.options).find(
+      (option) => option.value === profile.education
+    );
+    if (existingEducation) {
+      educationSelect.value = profile.education;
+    } else {
+      const option = document.createElement("option");
+      option.value = profile.education;
+      option.textContent = `${profile.education} (nilai lama)`;
+      educationSelect.append(option);
+      educationSelect.value = profile.education;
+    }
   }
 
   const { data: units } = await supabase.from("org_units").select("id,name,level_name").eq("is_active", true).order("name");

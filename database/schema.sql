@@ -22,7 +22,7 @@ create table if not exists public.org_units (
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text,
-  member_number text unique,
+  member_number text unique, -- Nomor Baku Muhammadiyah (NBM), opsional
   phone text,
   birth_date date,
   gender text,

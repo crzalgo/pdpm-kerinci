@@ -39,8 +39,8 @@
               <input id="full_name" name="full_name" required maxlength="120">
             </div>
             <div class="field">
-              <label for="member_number">Nomor anggota organisasi</label>
-              <input id="member_number" name="member_number" maxlength="60">
+              <label for="member_number">Nomor Baku Muhammadiyah (NBM) <span class="optional-label">(Opsional)</span></label>
+              <input id="member_number" name="member_number" maxlength="60" inputmode="numeric" placeholder="Masukkan NBM jika tersedia">
             </div>
             <div class="field">
               <label for="phone">Nomor telepon</label>
@@ -61,7 +61,19 @@
             </div>
             <div class="field">
               <label for="education">Pendidikan terakhir</label>
-              <input id="education" name="education">
+              <select id="education" name="education">
+                <option value="">Pilih jenjang pendidikan</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA/SMK">SMA/SMK</option>
+                <option value="D1">D1</option>
+                <option value="D2">D2</option>
+                <option value="D3">D3</option>
+                <option value="D4">D4</option>
+                <option value="S1">S1</option>
+                <option value="S2">S2</option>
+                <option value="S3">S3</option>
+              </select>
             </div>
             <div class="field field-full">
               <label for="address">Alamat lengkap</label>

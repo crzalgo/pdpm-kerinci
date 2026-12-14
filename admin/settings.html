@@ -46,6 +46,7 @@
             </div>
           </div>
           <form id="unit-form" class="unit-form">
+            <input id="unit-id" name="id" type="hidden">
             <div class="field">
               <label for="unit-name">Nama unit</label>
               <input id="unit-name" name="name" required maxlength="120" placeholder="Contoh: DPD Kabupaten">
@@ -54,7 +55,10 @@
               <label for="unit-level">Tingkatan</label>
               <input id="unit-level" name="level_name" required maxlength="120" placeholder="Contoh: Tingkat Kabupaten">
             </div>
-            <button type="submit">Tambah unit</button>
+            <div class="form-actions unit-form-actions">
+              <button type="submit" id="unit-submit">Tambah unit</button>
+              <button type="button" id="unit-cancel" class="button-outline" hidden>Batal edit</button>
+            </div>
           </form>
         </article>
 

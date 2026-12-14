@@ -29,6 +29,7 @@ if (!user) {
   } else {
     document.querySelector("#logout").addEventListener("click", signOut);
     document.querySelector("#unit-form").addEventListener("submit", addUnit);
+    document.querySelector("#unit-cancel").addEventListener("click", resetUnitForm);
     await loadUnits();
   }
 }
@@ -68,12 +69,28 @@ function renderUnits(units) {
     level.textContent = unit.level_name;
     text.append(title, level);
 
+    const actions = document.createElement("div");
+    actions.className = "unit-actions";
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "unit-action";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startEditUnit(unit));
+
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = unit.is_active ? "unit-toggle active" : "unit-toggle";
     toggle.textContent = unit.is_active ? "Aktif" : "Nonaktif";
     toggle.addEventListener("click", () => toggleUnit(unit));
-    item.append(text, toggle);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "unit-action unit-action-danger";
+    remove.textContent = "Hapus";
+    remove.addEventListener("click", () => deleteUnit(unit));
+    actions.append(edit, toggle, remove);
+    item.append(text, actions);
     list.append(item);
   }
 }
@@ -84,16 +101,71 @@ async function addUnit(event) {
   const button = form.querySelector("button[type=submit]");
   button.disabled = true;
 
-  const { error } = await supabase.from("org_units").insert({
+  const unitId = form.elements.id.value;
+  const payload = {
     name: form.elements.name.value.trim(),
     level_name: form.elements.level_name.value.trim()
-  });
+  };
+
+  const { error } = unitId
+    ? await supabase.from("org_units").update(payload).eq("id", unitId)
+    : await supabase.from("org_units").insert(payload);
 
   button.disabled = false;
   if (error) return showMessage("#page-message", error.message, "error");
 
+  resetUnitForm();
+  showMessage(
+    "#page-message",
+    unitId ? "Unit organisasi berhasil diperbarui." : "Unit organisasi berhasil ditambahkan.",
+    "success"
+  );
+  await loadUnits();
+}
+
+function startEditUnit(unit) {
+  const form = document.querySelector("#unit-form");
+  form.elements.id.value = unit.id;
+  form.elements.name.value = unit.name;
+  form.elements.level_name.value = unit.level_name;
+  document.querySelector("#unit-submit").textContent = "Simpan perubahan";
+  document.querySelector("#unit-cancel").hidden = false;
+  form.scrollIntoView({ behavior: "smooth", block: "center" });
+  form.elements.name.focus();
+}
+
+function resetUnitForm() {
+  const form = document.querySelector("#unit-form");
   form.reset();
-  showMessage("#page-message", "Unit organisasi berhasil ditambahkan.", "success");
+  form.elements.id.value = "";
+  document.querySelector("#unit-submit").textContent = "Tambah unit";
+  document.querySelector("#unit-cancel").hidden = true;
+}
+
+async function deleteUnit(unit) {
+  if (!confirm(`Yakin ingin menghapus unit "${unit.name}"?`)) return;
+
+  const { count, error: countError } = await supabase
+    .from("profiles")
+    .select("id", { count: "exact", head: true })
+    .eq("org_unit_id", unit.id);
+
+  if (countError) return showMessage("#page-message", countError.message, "error");
+  if ((count || 0) > 0) {
+    return showMessage(
+      "#page-message",
+      "Unit tidak dapat dihapus karena masih digunakan oleh data kader. Nonaktifkan unit atau pindahkan kader terlebih dahulu.",
+      "error"
+    );
+  }
+
+  const { error } = await supabase
+    .from("org_units")
+    .delete()
+    .eq("id", unit.id);
+
+  if (error) return showMessage("#page-message", error.message, "error");
+  showMessage("#page-message", "Unit organisasi berhasil dihapus.", "success");
   await loadUnits();
 }
 

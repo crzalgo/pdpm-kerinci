@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js";
+import { signOut } from "./common.js";
 
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) location.href = "./login.html";
@@ -19,6 +20,5 @@ else {
   }
 }
 document.querySelector("#logout")?.addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  location.href = "./login.html";
+  await signOut();
 });
