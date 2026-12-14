@@ -132,6 +132,12 @@ alter table public.profiles enable row level security;
 alter table public.user_roles enable row level security;
 alter table public.org_units enable row level security;
 
+-- Supabase memerlukan hak SELECT pada tabel sekaligus policy RLS.
+grant usage on schema public to authenticated;
+grant select on public.profiles to authenticated;
+grant select on public.user_roles to authenticated;
+grant select on public.org_units to authenticated;
+
 -- Pengguna hanya dapat membaca profilnya sendiri; admin dapat membaca semua.
 drop policy if exists "profile read own or admin" on public.profiles;
 create policy "profile read own or admin" on public.profiles
