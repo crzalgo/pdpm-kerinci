@@ -444,6 +444,194 @@ button:disabled { opacity: 0.58; cursor: wait; transform: none; }
 .request-card p { color: var(--muted); font-size: 13px; margin: 5px 0 0; }
 .request-card button { min-width: 92px; }
 
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(27, 41, 66, 0.055);
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--navy);
+  font: 800 28px "Manrope", sans-serif;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, .75fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.admin-panel {
+  box-shadow: 0 10px 32px rgba(27, 41, 66, 0.055);
+}
+
+.admin-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.count-badge {
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.registration-list {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.registration-list .request-card {
+  grid-template-columns: minmax(180px, 1fr) auto;
+  margin: 0 0 10px;
+}
+
+.request-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.request-actions button {
+  min-width: 88px;
+}
+
+.unit-form {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.unit-form button {
+  width: 100%;
+}
+
+.unit-list {
+  max-height: 330px;
+  margin-top: 14px;
+  overflow-y: auto;
+}
+
+.unit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.unit-item:last-child { border-bottom: 0; }
+
+.unit-item div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.unit-item strong {
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.unit-item span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.unit-toggle {
+  min-height: 34px;
+  padding: 6px 10px;
+  background: #fff;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.unit-toggle.active {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: #cde7d6;
+}
+
+.cadres-panel {
+  margin-top: 0;
+}
+
+.cadres-header {
+  align-items: center;
+}
+
+.admin-search {
+  max-width: 280px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf0f5;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-table th {
+  color: var(--muted);
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-approved { background: var(--success-soft); color: var(--success); }
+.status-pending { background: #fff7df; color: #8a6210; }
+.status-rejected { background: var(--danger-soft); color: var(--danger); }
+
 .pending-panel {
   text-align: center;
   padding: 38px;
@@ -493,6 +681,8 @@ footer {
   .profile-aside { position: static; order: -1; }
   .request-card { grid-template-columns: 1fr; }
   .request-card button { width: 100%; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
@@ -524,4 +714,13 @@ footer {
   .page-header {
     align-items: start;
   }
+
+  .admin-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { padding: 16px; }
+  .stat-card strong { font-size: 24px; }
+  .cadres-header { align-items: stretch; flex-direction: column; }
+  .admin-search { max-width: none; }
+  .registration-list .request-card { grid-template-columns: 1fr; }
+  .request-actions { width: 100%; }
+  .request-actions button { flex: 1; }
 }

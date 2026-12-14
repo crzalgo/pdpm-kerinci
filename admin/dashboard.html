@@ -22,10 +22,74 @@
       </div>
     </div>
     <div id="page-message" class="message" hidden></div>
-    <section id="admin-content" class="panel">
-      <h3>Pendaftaran menunggu persetujuan</h3>
-      <div id="registration-list">Memuat data...</div>
-    </section>
+    <div id="admin-content">
+      <section class="admin-stats" aria-label="Ringkasan data">
+        <article class="stat-card"><span>Total kader</span><strong id="stat-total">0</strong></article>
+        <article class="stat-card"><span>Disetujui</span><strong id="stat-approved">0</strong></article>
+        <article class="stat-card"><span>Menunggu</span><strong id="stat-pending">0</strong></article>
+        <article class="stat-card"><span>Unit organisasi</span><strong id="stat-units">0</strong></article>
+      </section>
+
+      <section class="admin-grid">
+        <article class="panel admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h3>Pendaftaran menunggu persetujuan</h3>
+              <p class="muted">Tinjau permohonan pendaftaran terbaru.</p>
+            </div>
+            <span id="pending-count" class="count-badge">0</span>
+          </div>
+          <div id="registration-list" class="registration-list">Memuat data...</div>
+        </article>
+
+        <aside class="panel admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h3>Unit organisasi</h3>
+              <p class="muted">Tambah tingkatan atau unit baru.</p>
+            </div>
+          </div>
+          <form id="unit-form" class="unit-form">
+            <div class="field">
+              <label for="unit-name">Nama unit</label>
+              <input id="unit-name" name="name" required maxlength="120" placeholder="Contoh: DPD Kabupaten">
+            </div>
+            <div class="field">
+              <label for="unit-level">Tingkatan</label>
+              <input id="unit-level" name="level_name" required maxlength="120" placeholder="Contoh: Tingkat Kabupaten">
+            </div>
+            <button type="submit">Tambah unit</button>
+          </form>
+          <div id="unit-list" class="unit-list">Memuat unit...</div>
+        </aside>
+      </section>
+
+      <section class="panel admin-panel cadres-panel">
+        <div class="admin-panel-header cadres-header">
+          <div>
+            <h3>Data kader</h3>
+            <p class="muted">Daftar seluruh kader dan status pendaftarannya.</p>
+          </div>
+          <input id="cadre-search" class="admin-search" type="search" placeholder="Cari nama atau nomor anggota">
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Nomor anggota</th>
+                <th>Unit organisasi</th>
+                <th>Status</th>
+                <th>Dibuat</th>
+              </tr>
+            </thead>
+            <tbody id="cadre-table-body">
+              <tr><td colspan="5">Memuat data kader...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
   <script type="module" src="../assets/js/admin.js"></script>
 </body>
